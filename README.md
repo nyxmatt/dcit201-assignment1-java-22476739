@@ -128,6 +128,52 @@ method. `Taxi` inherits the method and can call it, but `Taxi` cannot replace it
 the registration number: every vehicle returns the value given to the `Vehicle` constructor, and no
 subclass can return a different one. I removed the method after the experiment.
 
+## Question 3: Polymorphism (Staff Payroll)
+
+### Run
+
+```
+cd question3
+javac *.java
+java PayrollTest
+```
+
+### Output
+
+```
+Employee: S001 | Abena Owusu | Salaried | Pay: GHS 4500.00
+Employee: H001 | Yaw Darko | Hourly | Pay: GHS 4375.00
+Employee: C001 | Efua Asante | Commission | Pay: GHS 2750.00
+Employee: I001 | Kojo Addo | Intern | Pay: GHS 1200.00
+Total payroll: GHS 12825.00
+Default bonus, 10% (Yaw Darko): GHS 437.50
+Chosen bonus, 15% (Yaw Darko): GHS 656.25
+Description: Abena Owusu is on a fixed amount of GHS 4500.00
+Description: Yaw Darko worked 170.0 hours
+Description: Efua Asante sold GHS 15000.00
+Description: Kojo Addo is on a fixed amount of GHS 1200.00
+
+```
+
+### Answers
+
+Compile-time polymorphism is in the two `calculateBonus` methods in `Payroll`. They are overloaded:
+they have the same name but different parameters. The compiler chooses one from the arguments in the
+call, before the program runs. `calculateBonus(yaw)` uses the one-argument version, and
+`calculateBonus(yaw, 15)` uses the version that also takes a percentage.
+
+Run-time polymorphism is in the overridden methods `calculatePay()` and `getRole()`.
+`HourlyEmployee` and `CommissionEmployee` override both methods, and `Intern` overrides only
+`getRole()`. `Payroll.totalPayroll()` calls `e.calculatePay()` on every element of the array, and
+Java chooses the version to run while the program is running, from the class of the actual object.
+
+Each employee prints the correct role because the type `Employee[]` describes only the variables
+that refer to the objects. The array type does not change the objects. The second element of the
+array is still an `HourlyEmployee` object. When `toString()` in `Employee` calls `getRole()`, Java
+runs the version that belongs to the class of the object. Here that is the `getRole()` in
+`HourlyEmployee`, which returns `"Hourly"`. If `toString()` printed a role stored in `Employee`
+instead of calling `getRole()`, the subclasses could not change the role by overriding `getRole()`.
+
 ### AI Use declaration
 I used the clankers to clarify programming concepts and explain error messages encountered during development.
 All implementation and code modifications were carried out by me.
