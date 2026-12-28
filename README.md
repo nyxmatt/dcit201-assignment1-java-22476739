@@ -61,3 +61,7 @@ balance or money that nobody deposited, `transactionCount` would not change, and
 
 One limit of this design is that the assignment gives no rule for starting a new day, so
 `withdrawnToday` never goes back to 0 while the program runs.
+
+### AI Use declaration
+I used the clankers to clarify programming concepts and explain error messages encountered during development.
+All implementation and code modifications were carried out by me.
