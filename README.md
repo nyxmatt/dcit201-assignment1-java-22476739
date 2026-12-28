@@ -1,1 +1,63 @@
-# dcit201-assignment1-java-22476739
+# DCIT 201 Assignment 1 (Java)
+
+Name: Mathias Apusiyine Nyaaba
+
+Student ID: 22476739
+
+Repository: https://github.com/nyxmatt/dcit201-assignment1-java-22476739
+
+## How to compile and run
+
+The programs need only a JDK, version 16 or newer. Each question has its own folder and its own
+section in this file. Each section gives the commands for that question, starting from the top
+folder of the repository.
+
+## Question 1: Encapsulation (Mobile Money Wallet)
+
+### Run
+
+```
+cd question1 && javac *.java && java WalletTest
+```
+
+### Output
+
+```
+Valid deposit (Ama, 8000): true
+Invalid deposit (Ama, -50): false
+Withdrawal with wrong PIN (Ama, 100): false
+Successful withdrawal (Ama, 1000): true
+Transfer (Ama to Kofi, 1500): true
+Withdrawal larger than balance (Kofi, 2000): false
+Withdrawal above daily limit (Ama, 3000): false
+PIN change (Ama, 1234 to 5678): true
+Withdrawal with old PIN (Ama, 100): false
+Withdrawal with new PIN (Ama, 100): true
+Invalid phone number (12345) caught: Phone number must be 10 digits starting with 0
+Final wallet (Ama): Ama Mensah (024****567): GHS 5400.00
+Transactions (Ama): 4
+Final wallet (Kofi): Kofi Boateng (020****543): GHS 1500.00
+Transactions (Kofi): 1
+
+```
+
+### Answers
+
+`MoMoWallet` has no `setBalance()` because a setter would let any class write a new balance without
+a check. After the constructor sets the balance to 0, the balance changes only inside `deposit()`
+and `withdraw()`. `deposit()` rejects amounts of 0 or less. `withdraw()` checks the PIN, the amount,
+the balance and the daily limit. Both methods also add 1 to `transactionCount`, so the count always
+matches the changes made to the balance.
+
+`MoMoWallet` has no `getPin()` because no other class needs to read the PIN. A caller passes a PIN
+to `withdraw()`, `transfer()` or `changePin()`, and the wallet compares that PIN with the stored
+one. If `getPin()` existed, any code holding a wallet object could read the PIN and then use it to
+withdraw the owner's money.
+
+If `balance` were public, any class could run a line such as `ama.balance = -500` or
+`ama.balance = 1000000`. The compiler would accept both lines. The wallet could then hold a negative
+balance or money that nobody deposited, `transactionCount` would not change, and the PIN and
+`DAILY_LIMIT` checks would be skipped.
+
+One limit of this design is that the assignment gives no rule for starting a new day, so
+`withdrawnToday` never goes back to 0 while the program runs.
