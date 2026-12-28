@@ -174,6 +174,68 @@ runs the version that belongs to the class of the object. Here that is the `getR
 `HourlyEmployee`, which returns `"Hourly"`. If `toString()` printed a role stored in `Employee`
 instead of calling `getRole()`, the subclasses could not change the role by overriding `getRole()`.
 
+## Question 4: Abstraction (Student Notification Service)
+
+### Run
+
+```
+cd question4
+javac *.java
+java NotificationTest
+```
+
+### Output
+
+```
+NotificationTest.java:3: error: Notification is abstract; cannot be instantiated
+        Notification test = new Notification("0241234567", "Hello");
+                            ^
+1 error
+```
+
+### Trying `new Notification(...)` in `main`
+
+I added this line at the start of `main` in `NotificationTest` as an experiment:
+
+```java
+Notification test = new Notification("0241234567", "Hello");
+```
+
+The compiler rejected the line with this error:
+
+```
+Long SMS length: 200 characters
+Send result: SMS to 0241234567: Lecture moved to 10:30 am toda... (cost: GHS 0.05)
+Send result: SMS to 0551234567: Bring your ID card. Bring your... (cost: GHS 0.10)
+Send result: Email to ama.mensah@example.com: Your results are ready. (cost: GHS 0.00)
+Send result: Push to tok_a1b2c3d4: The library closes at 8 pm. (cost: GHS 0.00)
+Send result: FAILED: invalid SMS recipient 12345
+Total cost of valid notifications: GHS 0.15
+Schedule result: SMS to 0241234567 scheduled for 2027-01-15 09:00
+Schedule result: SMS to 0551234567 scheduled for 2027-01-15 09:00
+
+```
+
+`Notification` is an abstract class, and Java does not allow objects of an abstract class. The
+methods `getChannel()`, `isValidRecipient()` and `getCost()` have no body in `Notification`, and
+`send()` calls all three. A plain `Notification` object would have no code to run for those calls.
+`SmsNotification`, `EmailNotification` and `PushNotification` supply the missing methods, so Java
+allows objects of those classes. I removed the line after the experiment.
+
+### Why `Notification` is an abstract class and `Schedulable` is an interface
+
+`Notification` is an abstract class because every channel shares the same data and code: the
+`recipient` and `message` fields, the constructor, the getters and `send()`. An interface cannot
+hold private fields for each object or have a constructor, so each channel would have to repeat that
+code.
+
+`Schedulable` is an interface because it describes one ability that only some channels have, and it
+has no data to share. `SmsNotification` and `EmailNotification` implement `Schedulable`, but
+`PushNotification` does not. If `schedule()` were an abstract method in `Notification`, then
+`PushNotification` would also have to supply it. `Schedulable` could not be a second parent class
+either, because a Java class can extend only one class, and the channels already extend
+`Notification`.
+
 ### AI Use declaration
 I used the clankers to clarify programming concepts and explain error messages encountered during development.
 All implementation and code modifications were carried out by me.
