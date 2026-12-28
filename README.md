@@ -23,22 +23,35 @@ cd q1-encapsulation && javac *.java && java WalletTest
 ### Output
 
 ```
+New wallet starts at 0 (Ama): Ama Mensah (024****567): GHS 0.00
 Valid deposit (Ama, 8000): true
 Invalid deposit (Ama, -50): false
+Invalid deposit (Ama, 0): false
 Withdrawal with wrong PIN (Ama, 100): false
+Withdrawal of 0 (Ama): false
 Successful withdrawal (Ama, 1000): true
 Transfer (Ama to Kofi, 1500): true
+Transfer with wrong PIN: false
+Transfer to no wallet (null): false
+Transfer to the same wallet: false
 Withdrawal larger than balance (Kofi, 2000): false
 Withdrawal above daily limit (Ama, 3000): false
+PIN change with wrong old PIN: false
+PIN change to 3 digits: false
 PIN change (Ama, 1234 to 5678): true
 Withdrawal with old PIN (Ama, 100): false
 Withdrawal with new PIN (Ama, 100): true
-Invalid phone number (12345) caught: Phone number must be 10 digits starting with 0
+Phone number too short (12345) caught: Phone number must be 10 digits starting with 0
+Phone number not starting with 0 caught: Phone number must be 10 digits starting with 0
+PIN too short (12) caught: PIN must be exactly 4 digits
+Owner name (Ama): Ama Mensah
+Phone number (Ama): 0241234567
+Masked phone (Ama): 024****567
+Balance (Ama): GHS 5400.00
 Final wallet (Ama): Ama Mensah (024****567): GHS 5400.00
 Transactions (Ama): 4
 Final wallet (Kofi): Kofi Boateng (020****543): GHS 1500.00
 Transactions (Kofi): 1
-
 ```
 
 ### Answers
@@ -83,7 +96,15 @@ Intercity bus details: Reg: AS-4321-22 | Capacity: 50 | Company: Savannah Expres
 Intercity bus fare for 20 km: GHS 50.00
 VIP bus details: Reg: GE-9876-25 | Capacity: 30 | Company: Volta Coaches | Wi-Fi: Yes
 VIP bus fare for 20 km: GHS 105.00
-
+Plain vehicle details: Reg: GR-1111-20 | Capacity: 15
+Plain vehicle fare for 20 km: GHS 35.00
+Taxi without A/C details: Reg: GT-2222-21 | Capacity: 4 | A/C: No
+Taxi without A/C fare for 20 km: GHS 40.00
+VIP bus without Wi-Fi details: Reg: GE-3333-22 | Capacity: 30 | Company: Volta Coaches | Wi-Fi: No
+VIP bus without Wi-Fi fare for 20 km: GHS 105.00
+Registration getter (taxi): GT-2222-21
+Capacity getter (taxi, always 4): 4
+Company getter (VIP bus): Volta Coaches
 ```
 
 ### Class hierarchy
@@ -152,7 +173,10 @@ Description: Abena Owusu is on a fixed amount of GHS 4500.00
 Description: Yaw Darko worked 170.0 hours
 Description: Efua Asante sold GHS 15000.00
 Description: Kojo Addo is on a fixed amount of GHS 1200.00
-
+Hourly pay, 100 hours at 25: GHS 2500.00
+Hourly pay, 160 hours at 25: GHS 4000.00
+Name getter: Yaw Darko
+Staff ID getter: H001
 ```
 
 ### Answers
@@ -187,10 +211,22 @@ java NotificationTest
 ### Output
 
 ```
-NotificationTest.java:3: error: Notification is abstract; cannot be instantiated
-        Notification test = new Notification("0241234567", "Hello");
-                            ^
-1 error
+Long SMS length: 200 characters
+SMS cost, 160 characters: GHS 0.05
+SMS cost, 161 characters: GHS 0.10
+Send result: SMS to 0241234567: Lecture moved to 10:30 am toda... (cost: GHS 0.05)
+Send result: SMS to 0551234567: Bring your ID card. Bring your... (cost: GHS 0.10)
+Send result: Email to ama.mensah@example.com: Your results are ready. (cost: GHS 0.00)
+Send result: Push to tok_a1b2c3d4: The library closes at 8 pm. (cost: GHS 0.00)
+Send result: FAILED: invalid SMS recipient 12345
+Send result: FAILED: invalid Email recipient ama.mensah.example.com
+Send result: FAILED: invalid Email recipient ama.mensah@localhost
+Send result: FAILED: invalid Push recipient key_a1b2c3d4
+Send result: FAILED: invalid Push recipient tok_123
+Total cost of valid notifications: GHS 0.15
+Schedule result: SMS to 0241234567 scheduled for 2027-01-15 09:00
+Schedule result: SMS to 0551234567 scheduled for 2027-01-15 09:00
+Schedule result: Email to ama.mensah@example.com scheduled for 2027-01-15 09:00
 ```
 
 ### Trying `new Notification(...)` in `main`
@@ -204,16 +240,10 @@ Notification test = new Notification("0241234567", "Hello");
 The compiler rejected the line with this error:
 
 ```
-Long SMS length: 200 characters
-Send result: SMS to 0241234567: Lecture moved to 10:30 am toda... (cost: GHS 0.05)
-Send result: SMS to 0551234567: Bring your ID card. Bring your... (cost: GHS 0.10)
-Send result: Email to ama.mensah@example.com: Your results are ready. (cost: GHS 0.00)
-Send result: Push to tok_a1b2c3d4: The library closes at 8 pm. (cost: GHS 0.00)
-Send result: FAILED: invalid SMS recipient 12345
-Total cost of valid notifications: GHS 0.15
-Schedule result: SMS to 0241234567 scheduled for 2027-01-15 09:00
-Schedule result: SMS to 0551234567 scheduled for 2027-01-15 09:00
-
+NotificationTest.java:3: error: Notification is abstract; cannot be instantiated
+        Notification test = new Notification("0241234567", "Hello");
+                            ^
+1 error
 ```
 
 `Notification` is an abstract class, and Java does not allow objects of an abstract class. The

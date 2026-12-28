@@ -24,5 +24,14 @@ public class PayrollTest {
         for (Employee e : staff) {
             System.out.println("Description: " + Payroll.describe(e));
         }
+
+        // Yaw worked overtime, so these two show the normal rate and the 160-hour boundary.
+        HourlyEmployee partTime = new HourlyEmployee("Test User", "H002", 25, 100);
+        HourlyEmployee fullTime = new HourlyEmployee("Test User", "H003", 25, 160);
+        System.out.printf("Hourly pay, 100 hours at 25: GHS %.2f%n", partTime.calculatePay());
+        System.out.printf("Hourly pay, 160 hours at 25: GHS %.2f%n", fullTime.calculatePay());
+
+        System.out.println("Name getter: " + yaw.getName());
+        System.out.println("Staff ID getter: " + yaw.getStaffId());
     }
 }

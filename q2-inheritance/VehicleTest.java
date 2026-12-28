@@ -13,9 +13,25 @@ public class VehicleTest {
         String[] labels = {"Trotro", "Taxi", "Intercity bus", "VIP bus"};
 
         for (int i = 0; i < vehicles.length; i++) {
-            System.out.println(labels[i] + " details: " + vehicles[i].getDetails());
-            System.out.printf("%s fare for %.0f km: GHS %.2f%n",
-                    labels[i], km, vehicles[i].calculateFare(km));
+            printVehicle(labels[i], vehicles[i], km);
         }
+
+        // These objects show the cases that the array does not cover.
+        Vehicle plainVehicle = new Vehicle("GR-1111-20", 15, 5.00);
+        Taxi plainTaxi = new Taxi("GT-2222-21", 10.00, false);
+        VipBus plainVipBus = new VipBus("GE-3333-22", 30, 40.00, "Volta Coaches", false);
+        printVehicle("Plain vehicle", plainVehicle, km);
+        printVehicle("Taxi without A/C", plainTaxi, km);
+        printVehicle("VIP bus without Wi-Fi", plainVipBus, km);
+
+        System.out.println("Registration getter (taxi): " + plainTaxi.getRegistrationNumber());
+        System.out.println("Capacity getter (taxi, always 4): " + plainTaxi.getCapacity());
+        System.out.println("Company getter (VIP bus): " + plainVipBus.getCompany());
+    }
+
+    private static void printVehicle(String label, Vehicle vehicle, double km) {
+        System.out.println(label + " details: " + vehicle.getDetails());
+        System.out.printf("%s fare for %.0f km: GHS %.2f%n",
+                label, km, vehicle.calculateFare(km));
     }
 }
