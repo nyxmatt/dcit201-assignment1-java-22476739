@@ -1,3 +1,5 @@
+// Mathias Apusiyine Nyaaba | Student ID: 22476739 | Question 2
+
 public class VipBus extends IntercityBus {
     private final boolean hasWifi;
 

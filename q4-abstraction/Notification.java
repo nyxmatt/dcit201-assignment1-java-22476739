@@ -1,3 +1,5 @@
+// Mathias Apusiyine Nyaaba | Student ID: 22476739 | Question 4
+
 public abstract class Notification {
     private static final int PREVIEW_LENGTH = 30;
 

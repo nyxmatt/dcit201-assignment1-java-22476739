@@ -1,3 +1,5 @@
+// Mathias Apusiyine Nyaaba | Student ID: 22476739 | Question 4
+
 public class PushNotification extends Notification {
     private static final String TOKEN_PREFIX = "tok_";
     private static final int MIN_TOKEN_LENGTH = 12;

@@ -17,7 +17,7 @@ folder of the repository.
 ### Run
 
 ```
-cd question1 && javac *.java && java WalletTest
+cd q1-encapsulation && javac *.java && java WalletTest
 ```
 
 ### Output
@@ -67,7 +67,7 @@ One limit of this design is that the assignment gives no rule for starting a new
 ### Run
 
 ```
-cd question2
+cd q2-inheritance
 javac *.java
 java VehicleTest
 ```
@@ -133,7 +133,7 @@ subclass can return a different one. I removed the method after the experiment.
 ### Run
 
 ```
-cd question3
+cd q3-polymorphism
 javac *.java
 java PayrollTest
 ```
@@ -179,7 +179,7 @@ instead of calling `getRole()`, the subclasses could not change the role by over
 ### Run
 
 ```
-cd question4
+cd q4-abstraction
 javac *.java
 java NotificationTest
 ```

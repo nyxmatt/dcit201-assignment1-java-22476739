@@ -1,3 +1,5 @@
+// Mathias Apusiyine Nyaaba | Student ID: 22476739 | Question 2
+
 public class Vehicle {
     public static final double RATE_PER_KM = 1.50;
 

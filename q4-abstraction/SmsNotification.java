@@ -1,3 +1,5 @@
+// Mathias Apusiyine Nyaaba | Student ID: 22476739 | Question 4
+
 public class SmsNotification extends Notification implements Schedulable {
     private static final double COST_PER_PART = 0.05;
     // A double, so that the division in getCost() keeps the fraction.
