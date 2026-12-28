@@ -62,6 +62,72 @@ balance or money that nobody deposited, `transactionCount` would not change, and
 One limit of this design is that the assignment gives no rule for starting a new day, so
 `withdrawnToday` never goes back to 0 while the program runs.
 
+## Question 2: Inheritance (Transport Fares)
+
+### Run
+
+```
+cd question2
+javac *.java
+java VehicleTest
+```
+
+### Output
+
+```
+Trotro details: Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
+Trotro fare for 20 km: GHS 21.00
+Taxi details: Reg: GT-5678-23 | Capacity: 4 | A/C: Yes
+Taxi fare for 20 km: GHS 48.00
+Intercity bus details: Reg: AS-4321-22 | Capacity: 50 | Company: Savannah Express
+Intercity bus fare for 20 km: GHS 50.00
+VIP bus details: Reg: GE-9876-25 | Capacity: 30 | Company: Volta Coaches | Wi-Fi: Yes
+VIP bus fare for 20 km: GHS 105.00
+
+```
+
+### Class hierarchy
+
+```
+Vehicle
+|
++-- Trotro
++-- Taxi
++-- IntercityBus
+    |
+    +-- VipBus
+```
+
+`Vehicle` holds the registration number, the capacity, the base fare and the normal fare formula.
+`Trotro`, `Taxi` and `IntercityBus` extend `Vehicle` directly. `VipBus` extends `IntercityBus`, so
+it inherits the company as well as everything in `Vehicle`.
+
+### Overriding `getRegistrationNumber()` in `Taxi`
+
+I added this method to `Taxi` as an experiment:
+
+```java
+@Override
+public String getRegistrationNumber() {
+    return "HIDDEN";
+}
+```
+
+The compiler rejected the class with this error:
+```
+Taxi.java:31: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+
+Compilation exited abnormally with code 1 at Mon Dec 28 04:26:12, duration 0.27 s
+```
+`Vehicle` declares `getRegistrationNumber()` as `final`, and a subclass cannot override a `final`
+method. `Taxi` inherits the method and can call it, but `Taxi` cannot replace it. This rule protects
+the registration number: every vehicle returns the value given to the `Vehicle` constructor, and no
+subclass can return a different one. I removed the method after the experiment.
+
 ### AI Use declaration
 I used the clankers to clarify programming concepts and explain error messages encountered during development.
 All implementation and code modifications were carried out by me.
